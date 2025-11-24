@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static wagtailimages_tags %}
+{% load static wagtailimages_tags wagtailcore_tags %}
 
 {% block body_class %}template-genericpage{% endblock %}
 
@@ -9,7 +9,7 @@
 
 {% block content %}
     {% image page.banner_image fill-800x400 as img %}
-    <img src="{{ img.url }}" alt="{{ img.alt}}" width="{{ img.width }}" height="{{ img.height }}">
+    <img src="{{ img.url }}" alt="{{ img.alt}}" style="width:100%; height:auto;">
 
     <h3>{{ page.banner_title }}</h3>
     <p>
@@ -25,6 +25,9 @@
             (<a href="{{ page.author.company_url }}">{{ page.author.company_name }}</a>)
         {% endif %}
     </p>
+    
+    <hr>
 
+    {% include_block page.body %}
 
 {% endblock content %}
