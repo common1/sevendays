@@ -38,7 +38,11 @@
             {% block content %}{% endblock %}
         </main>
         <footer>
-            Custom footer
+            {% if settings.site_settings.SocialMediaSettings.instagram %}
+                <a href="{{ settings.site_settings.SocialMediaSettings.instagram }}" target="_blank">
+                    Follow us on Instagram
+                </a>
+            {% endif %}
         </footer>
 
         {# Global javascript #}
